@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Survey - University Satisfaction</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Student Portal Survey</h1>
+      <form method="post" action="/survey">
+
+        <fieldset>
+          <legend>Which university is this survey about?</legend>
+          <select name="university" required>
+            <option value="">-- Select university --</option>
+            <% universities.forEach(function(u) { %>
+              <option value="<%= u %>"><%= u %></option>
+            <% }); %>
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>Which discipline/faculty do you belong to?</legend>
+          <select name="discipline" required>
+            <option value="">-- Select discipline --</option>
+            <% disciplines.forEach(function(d) { %>
+              <option value="<%= d %>"><%= d %></option>
+            <% }); %>
+          </select>
+        </fieldset>
+
+        <% questions.forEach(function(q, idx) { %>
+        <fieldset>
+          <legend><%= idx + 1 %>. <%= q.text %></legend>
+          <label><input type="radio" name="<%= q.id %>" value="Excellent" required /> Excellent</label>
+          <label><input type="radio" name="<%= q.id %>" value="Good" /> Good</label>
+          <label><input type="radio" name="<%= q.id %>" value="Average" /> Average</label>
+          <label><input type="radio" name="<%= q.id %>" value="Poor" /> Poor</label>
+          <label><input type="radio" name="<%= q.id %>" value="Very poor" /> Very poor</label>
+        </fieldset>
+        <% }); %>
+
+        <fieldset>
+          <legend>Additional comments (optional)</legend>
+          <textarea name="comments" rows="4" cols="50" placeholder="Please tell us more about your experience..."></textarea>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit">Submit Survey</button>
+          <a class="button" href="/logout">Logout</a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

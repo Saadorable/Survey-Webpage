@@ -1,0 +1,25 @@
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: #f6f8fa;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+.container {
+  max-width: 760px;
+  margin: 48px auto;
+  background: #fff;
+  padding: 24px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  border-radius: 8px;
+}
+form label { display: block; margin: 12px 0; }
+input[type="text"], input[type="password"], textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+fieldset { border: 1px solid #e6e9ee; padding: 12px; margin-bottom: 12px; }
+legend { font-weight: 600; }
+.actions { display:flex; gap:12px; align-items:center; }
+button, .button { background:#2b6cb0; color:#fff; border:none; padding:10px 14px; border-radius:6px; text-decoration:none; }
+.button { display:inline-block; }
+.error { background:#fff5f5; color:#9b2c2c; padding:8px; border:1px solid #fed7d7; border-radius:4px; }
+.hint { color:#6b7280; font-size:0.9rem; margin-top:8px; }
+.response { border-top: 1px dashed #e6e9ee; padding-top: 12px; margin-top: 12px; }

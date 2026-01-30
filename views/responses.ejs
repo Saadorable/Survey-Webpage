@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Survey Responses</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Collected Survey Responses</h1>
+      <% if (submissions.length === 0) { %>
+        <p>No responses yet.</p>
+      <% } else { %>
+        <% submissions.forEach(function(s, i) { %>
+          <section class="response">
+            <h3>Response <%= i + 1 %> — <small><%= s.timestamp %></small></h3>
+            <ul>
+              <% Object.keys(s.responses).forEach(function(k) { %>
+                <li><strong><%= k %>:</strong> <%= s.responses[k] %></li>
+              <% }); %>
+            </ul>
+          </section>
+        <% }); %>
+      <% } %>
+      <p><a href="/survey">Back to survey</a> | <a href="/logout">Logout</a></p>
+    </div>
+  </body>
+</html>

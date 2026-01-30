@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - University Survey</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>University Survey — Login</h1>
+      <% if (error) { %>
+      <div class="error"><%= error %></div>
+      <% } %>
+      <form method="post" action="/login">
+        <label>Username
+          <input type="text" name="username" required />
+        </label>
+        <label>Password
+          <input type="password" name="password" required />
+        </label>
+        <button type="submit">Login</button>
+      </form>
+      <p class="hint">Default credentials: <strong>admin / password</strong></p>
+    </div>
+  </body>
+</html>
